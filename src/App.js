@@ -1,25 +1,62 @@
-import logo from './logo.svg';
 import './App.css';
+import About from './Container/About';
+import Profile from './Container/Profile';
+import {useState} from 'react'
+import {Routes, Route, Link, useNavigate} from 'react-router-dom'
+import {AppContext} from './AppContext'
+
 
 function App() {
+  const [state, setState] = useState(33)
+  const navigate = useNavigate()
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <button onClick={()=> navigate('/about')}>About</button>
+      <button onClick={()=> navigate('/profile')}>Profile</button>
+        <AppContext.Provider value={{data:state}}>
+          <Routes>
+            <Route path='/about' element={<About/>}/> 
+            <Route path='/profile' element={<Profile/>}/>
+          </Routes>
+        </AppContext.Provider>
+
     </div>
   );
 }
 
 export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
